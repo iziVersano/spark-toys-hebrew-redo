@@ -157,6 +157,25 @@ add_action('wp_ajax_spark_contact', 'spark_contact_submit');
 add_action('wp_ajax_nopriv_spark_contact', 'spark_contact_submit');
 
 /* ──────────────────────────────────────────────
+   Customizer: WhatsApp number
+────────────────────────────────────────────── */
+add_action('customize_register', function ($wp_customize) {
+    $wp_customize->add_section('spark_contact', [
+        'title'    => 'פרטי קשר',
+        'priority' => 30,
+    ]);
+    $wp_customize->add_setting('spark_whatsapp_number', [
+        'default'           => '',
+        'sanitize_callback' => 'sanitize_text_field',
+    ]);
+    $wp_customize->add_control('spark_whatsapp_number', [
+        'label'       => 'מספר WhatsApp (ללא + ורווחים, לדוגמה: 972501234567)',
+        'section'     => 'spark_contact',
+        'type'        => 'text',
+    ]);
+});
+
+/* ──────────────────────────────────────────────
    Site search: restrict to WooCommerce products
 ────────────────────────────────────────────── */
 add_action('pre_get_posts', function ($query) {
