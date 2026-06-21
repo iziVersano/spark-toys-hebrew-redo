@@ -38,7 +38,7 @@ get_header();
         <!-- Text panel -->
         <div class="spark-hero-text order-2 lg:order-1 px-6 sm:px-10 py-10 lg:py-16 relative text-right flex flex-col gap-8 lg:block" style="background-color:#ffffff;background-image:linear-gradient(rgba(255,255,255,0.35),rgba(255,255,255,0.35)),url('<?php echo esc_url($tmpl_dir); ?>/assets/images/hero-bg.png');background-size:cover;background-position:center;background-repeat:no-repeat;">
           <div class="text-center lg:absolute lg:inset-x-0" style="padding:0 2rem">
-            <h1 style="font-family:'Heebo',sans-serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-0.03em;color:#111111;margin:0">
+            <h1 style="font-family:'Heebo',sans-serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-0.03em;color:#1e2a4a;margin:0">
               משחק חכם<br>
               <span style="color:#e8614a;display:block">מתחיל בסקרנות.</span>
             </h1>
