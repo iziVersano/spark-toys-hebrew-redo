@@ -107,7 +107,7 @@ get_header();
           'status'  => 'publish',
       ]);
   } else {
-      $hot_products = array_slice($featured_products, 0, 2);
+      $hot_products = array_slice($featured_products, 0, 3);
   }
 ?>
 <?php if (!empty($hot_products)) : ?>
@@ -116,11 +116,11 @@ get_header();
     <div class="flex flex-col items-center text-center mb-10">
       <div class="inline-flex items-center gap-2 bg-coral-soft text-coral text-sm font-bold px-4 py-2 rounded-full mb-5">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2c0 5-5 8-5 13a5 5 0 0 0 10 0c0-5-5-8-5-13z"/></svg>
-        חמים החודש
+        🔥 חמים החודש
       </div>
-      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-balance text-navy leading-[1.05]">מוצרים חמים <span class="text-coral">של החודש</span></h2>
+      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-balance text-navy leading-[1.05]">🔥 מוצרים חמים <span class="text-coral">של החודש</span></h2>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
       <?php foreach ($hot_products as $i => $product) :
           $product_id = $product->get_id();
           $img_id     = $product->get_image_id();
@@ -162,6 +162,13 @@ get_header();
         </div>
       </article>
       <?php endforeach; ?>
+    </div>
+    <div class="mt-8 flex justify-center">
+      <a href="<?php echo esc_url(get_post_type_archive_link('product')); ?>"
+         class="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-navy text-white font-bold text-base hover:shadow-pop transition-all hover:-translate-y-0.5 py-3">
+        לכל המוצרים
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </a>
     </div>
   </div>
 </section>
