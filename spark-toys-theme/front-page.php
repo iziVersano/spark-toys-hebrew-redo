@@ -95,7 +95,7 @@ get_header();
   </div>
 </section>
 
-<!-- ── HOT PRODUCTS OF THE MONTH ── -->
+<!-- ── HOT PRODUCTS SECTION (issue #3: 🔥 Hot Products — 3 cards, between hero and footer) ── -->
 <?php
   // Client override via Spark Editor → "מוצרים חמים" tab
   $spark_hot_ids = array_values(array_filter(array_map('intval', (array) get_option('spark_hot_product_ids', []))));
@@ -111,7 +111,7 @@ get_header();
   }
 ?>
 <?php if (!empty($hot_products)) : ?>
-<section class="py-8 lg:py-10 px-4 sm:px-6 lg:px-8">
+<section id="hot-products" aria-label="Hot Products" class="py-8 lg:py-10 px-4 sm:px-6 lg:px-8">
   <div class="mx-auto max-w-7xl">
     <div class="flex flex-col items-center text-center mb-10">
       <div class="inline-flex items-center gap-2 bg-coral-soft text-coral text-sm font-bold px-4 py-2 rounded-full mb-5">
