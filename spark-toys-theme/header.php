@@ -199,7 +199,7 @@
       <a href="<?php echo esc_url(home_url('/')); ?>" class="px-3 py-3 rounded-xl text-base font-medium text-navy hover:bg-cream">צרו קשר</a>
 
       <div class="flex items-center gap-2 pt-3 border-t border-border/60 mt-2">
-        <button class="flex-1 h-11 rounded-full bg-cream flex items-center justify-center gap-2 text-navy text-sm font-medium">
+        <button id="mobile-search-open-btn" class="flex-1 h-11 rounded-full bg-cream flex items-center justify-center gap-2 text-navy text-sm font-medium">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           חיפוש
         </button>
@@ -223,3 +223,19 @@
     </nav>
   </div>
 </header>
+
+<!-- ── SEARCH OVERLAY ── -->
+<div id="search-overlay" class="fixed inset-0 z-[300] pointer-events-none" aria-hidden="true">
+  <div id="search-backdrop" class="absolute inset-0 bg-navy/50 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+  <div id="search-panel" class="absolute top-0 inset-x-0 bg-background shadow-2xl px-4 sm:px-6 py-5 flex items-center gap-3 -translate-y-full transition-transform duration-300 pointer-events-auto" dir="rtl">
+    <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>" class="flex-1 flex items-center gap-3">
+      <input id="search-input" type="search" name="s" placeholder="חפש מוצר..." autocomplete="off"
+             class="flex-1 h-12 px-5 rounded-full border border-border bg-white text-navy text-base focus:outline-none focus:ring-2 focus:ring-coral/40 placeholder:text-navy/40">
+      <button type="submit" class="h-12 px-6 rounded-full bg-coral text-white font-bold hover:bg-coral/90 transition-colors whitespace-nowrap">חיפוש</button>
+    </form>
+    <button id="search-close-btn" aria-label="סגור חיפוש" class="h-10 w-10 flex items-center justify-center rounded-full hover:bg-muted text-navy transition-colors flex-shrink-0">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+</div>
+<!-- ── /SEARCH OVERLAY ── -->

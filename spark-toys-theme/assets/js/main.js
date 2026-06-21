@@ -218,6 +218,43 @@
       }
     });
 
+    /* ── Search overlay ── */
+    var searchOverlay  = document.getElementById('search-overlay');
+    var searchBackdrop = document.getElementById('search-backdrop');
+    var searchPanel    = document.getElementById('search-panel');
+    var searchInput    = document.getElementById('search-input');
+    var searchOpenBtn  = document.getElementById('search-open-btn');
+    var searchCloseBtn = document.getElementById('search-close-btn');
+
+    function openSearch() {
+      if (!searchOverlay) return;
+      searchOverlay.setAttribute('aria-hidden', 'false');
+      searchOverlay.style.pointerEvents = 'auto';
+      searchBackdrop.style.pointerEvents = 'auto';
+      searchBackdrop.style.opacity = '1';
+      searchPanel.style.transform = 'translateY(0)';
+      if (searchInput) setTimeout(function () { searchInput.focus(); }, 300);
+    }
+
+    function closeSearch() {
+      if (!searchOverlay) return;
+      searchOverlay.setAttribute('aria-hidden', 'true');
+      searchOverlay.style.pointerEvents = 'none';
+      searchBackdrop.style.pointerEvents = 'none';
+      searchBackdrop.style.opacity = '0';
+      searchPanel.style.transform = 'translateY(-100%)';
+    }
+
+    if (searchOpenBtn) searchOpenBtn.addEventListener('click', openSearch);
+    var mobileSearchOpenBtn = document.getElementById('mobile-search-open-btn');
+    if (mobileSearchOpenBtn) mobileSearchOpenBtn.addEventListener('click', openSearch);
+    if (searchCloseBtn) searchCloseBtn.addEventListener('click', closeSearch);
+    if (searchBackdrop) searchBackdrop.addEventListener('click', closeSearch);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSearch();
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+    });
+
     /* ── Header dropdowns: portal to <body> + fixed positioning ── */
     var menuItems = document.querySelectorAll('.spark-menu-item');
     menuItems.forEach(function (item) {
