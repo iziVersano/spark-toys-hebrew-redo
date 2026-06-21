@@ -828,3 +828,21 @@ article form input[type="submit"]:hover {
 .page article.prose a:hover {
   text-decoration: underline;
 }
+
+/* ── Hero video 3: center-positioned to fit container like videos 1 & 2 ── */
+#hero-video-3 {
+  -o-object-position: center center;
+  object-position: center center;
+}
+@media (min-width: 640px) {
+  #hero-video-3 {
+    -o-object-position: center center;
+    object-position: center center;
+  }
+}
+@media (min-width: 1024px) {
+  #hero-video-3 {
+    -o-object-position: center center;
+    object-position: center center;
+  }
+}
